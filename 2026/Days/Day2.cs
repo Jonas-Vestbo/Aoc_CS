@@ -20,7 +20,7 @@ public class Day2 : IDay
         char currentPos = 'r';
         int walked = 0;
 
-        foreach(var checkPoint in waypoint)
+        foreach (var checkPoint in waypoint)
         {
             Console.WriteLine($"Currently at {currentPos}");
             if (!char.IsAsciiLetter(checkPoint)) continue;
@@ -36,54 +36,36 @@ public class Day2 : IDay
     public object Part2(string input)
     {
         List<char> waypoint = [.. input];
+
+        List<char> sorted = waypoint.OrderByDescending(w => CalculateDistance('r', w)).ToList();
+
         char currentPos = 'r';
         int walked = 0;
-
-        walk(ref waypoint, currentPos, ref walked);
-
-        return walked;
-    }
-
-    private void walk(ref List<char> waypoint, char currentPos, ref int walked)
-    {
-        if (waypoint.Count == 1) return;
-        char nextPos = '0';
-        int longest = 0;
-
-        foreach (var checkPoint in waypoint)
+        foreach (var point in sorted)
         {
-            Console.WriteLine($"Current longest: {nextPos}:{longest}");
-            if (!char.IsAsciiLetter(checkPoint)) continue;
-            var check = CalculateDistance(currentPos, checkPoint);
-            if (check > longest){
-                Console.WriteLine($"New next position, {checkPoint}:{check}");
-                longest = check;
-                nextPos = checkPoint;
-            }
+            walked += CalculateDistance(currentPos, point);
+            currentPos = point;
         }
-
-        walked += longest;
-        waypoint.Remove(nextPos);
-
-        walk(ref waypoint, nextPos, ref walked);
+        return walked;
     }
 
     private int CalculateDistance(char currentPos, char nextPos)
     {
-            Console.WriteLine($"Distance between {currentPos} and {nextPos}");
-            if ((values[nextPos] - values[currentPos]) == 0)
-            {
-                Console.WriteLine("6");
-                return 6;
-            }
-            else if ((values[nextPos] - values[currentPos]) < 0)
-            {
-                Console.WriteLine($"{6 + (values[nextPos] - values[currentPos])}");
-                return 6 + (values[nextPos] -values[currentPos]);
-            } else {
-                Console.WriteLine($"{values[nextPos] - values[currentPos]}");
-                return values[nextPos] - values[currentPos];
-            }
+        if (!char.IsAsciiLetter(nextPos)) return 0;
+        int current = values[currentPos];
+        int next = values[nextPos];
+        if ((next - current) == 0)
+        {
+            return 6;
+        }
+        else if ((next - current) < 0)
+        {
+            return limit + (next - current);
+        }
+        else
+        {
+            return next - current;
+        }
     }
 }
 
