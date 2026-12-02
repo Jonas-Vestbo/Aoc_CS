@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>DayBenchmarks</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.16.0-preview.2, Linux Ubuntu 24.04.5 LTS (Noble Numbat)
+AMD Ryzen 7 PRO 8840U w/ Radeon 780M Graphics 2.12GHz, 1 CPU, 16 logical and 8 physical cores
+Memory: 61.46 GB Total, 32.09 GB Available
+.NET SDK 11.0.100
+  [Host]                    : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4
+  IIS-like (JIT, Server GC) : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4
+</code></pre>
+<pre><code>Job=IIS-like (JIT, Server GC)  Concurrent=True  Server=True  
+IterationCount=3  LaunchCount=1  WarmupCount=3  
+</code></pre>
+
+<table>
+<thead><tr><th>Method    </th><th>Day      </th><th>Mean</th><th>P95</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>Part1_Concurrent</td><td>_2022.Days.Day1</td><td>2.014 μs</td><td>2.029 μs</td><td>29 B</td>
+</tr><tr><td>Part2_Concurrent</td><td>_2022.Days.Day1</td><td>2.093 μs</td><td>2.178 μs</td><td>29 B</td>
+</tr><tr><td>Part1</td><td>_2022.Days.Day1</td><td>14.424 μs</td><td>14.450 μs</td><td>24 B</td>
+</tr><tr><td>Part2</td><td>_2022.Days.Day1</td><td>14.682 μs</td><td>14.908 μs</td><td>24 B</td>
+</tr></tbody></table>
+</body>
+</html>

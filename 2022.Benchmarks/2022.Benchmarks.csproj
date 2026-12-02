@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Server GC + concurrent GC: the ASP.NET Core / IIS defaults -->
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" Version="0.16.0-preview.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../2022/2022.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../2022/Inputs/**" LinkBase="Inputs" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

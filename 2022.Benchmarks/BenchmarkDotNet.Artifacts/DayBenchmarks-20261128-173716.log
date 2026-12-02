@@ -1,0 +1,184 @@
+// Validating benchmarks:
+// ***** BenchmarkRunner: Start   *****
+// ***** Found 4 benchmark(s) in total *****
+// ***** Building 1 exe(s) in Parallel: Start   *****
+// start dotnet restore gen.csproj /p:ArtifactsPath=/home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1/a /p:BenchmarkDotNetGatherReferences=true --nodeReuse:false /p:UseSharedCompilation=false /p:Deterministic=true /p:Optimize=true in /home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1
+// command took 1.01 sec and exited with 0
+// start dotnet build gen.csproj -f net11.0 -c Release /p:ArtifactsPath=/home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1/a /p:BenchmarkDotNetGatherReferences=true --no-restore --nodeReuse:false /p:UseSharedCompilation=false /p:Deterministic=true /p:Optimize=true in /home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1
+// command took 3.21 sec and exited with 0
+// start dotnet build gen.csproj -f net11.0 -c Release /p:ArtifactsPath=/home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1/a --nodeReuse:false /p:UseSharedCompilation=false /p:Deterministic=true /p:Optimize=true in /home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1
+// command took 2.69 sec and exited with 0
+// ***** Done, took 00:00:06 (6.97 sec)   *****
+// Found 4 benchmarks:
+//   DayBenchmarks.Part1_Concurrent: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+//   DayBenchmarks.Part2_Concurrent: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+//   DayBenchmarks.Part1: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+//   DayBenchmarks.Part2: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+
+// **************************
+// Benchmark: DayBenchmarks.Part1_Concurrent: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet 2022.Benchmarks-gen.dll --ipcPort 44021 --benchmarkName "DayBenchmarks.Part1_Concurrent(Day: _2022.Days.Day1)" --job "IIS-like (JIT, Server GC)" --diagnoserRunMode 3 --benchmarkId 0 in /home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1/b
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4
+// GC=Concurrent Server
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3)
+
+WorkloadJitting  1: 1024 op, 11096109.00 ns, 10.8360 us/op
+WorkloadJitting  2: 30720 op, 291186450.00 ns, 9.4787 us/op
+WorkloadJitting  3: 30720 op, 54241243.00 ns, 1.7657 us/op
+WorkloadJitting  4: 1024 op, 2203867.00 ns, 2.1522 us/op
+
+WorkloadPilot    1: 1024 op, 1959046.00 ns, 1.9131 us/op
+
+WorkloadPilot    1: 16384 op, 27210460.00 ns, 1.6608 us/op
+WorkloadPilot    2: 32768 op, 53349846.00 ns, 1.6281 us/op
+WorkloadPilot    3: 65536 op, 111418570.00 ns, 1.7001 us/op
+WorkloadPilot    4: 131072 op, 230987217.00 ns, 1.7623 us/op
+WorkloadPilot    5: 262144 op, 455032891.00 ns, 1.7358 us/op
+WorkloadPilot    6: 524288 op, 980206412.00 ns, 1.8696 us/op
+
+WorkloadWarmup   1: 524288 op, 997423758.00 ns, 1.9024 us/op
+WorkloadWarmup   2: 524288 op, 1054175575.00 ns, 2.0107 us/op
+WorkloadWarmup   3: 524288 op, 1003005982.00 ns, 1.9131 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 524288 op, 968000264.00 ns, 1.8463 us/op
+WorkloadActual   2: 524288 op, 994659447.00 ns, 1.8972 us/op
+WorkloadActual   3: 524288 op, 1042695344.00 ns, 1.9888 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 524288 op, 1148816976.00 ns, 2.1912 us/op
+WorkloadResult   1: 524288 op, 968000264.00 ns, 1.8463 us/op
+WorkloadResult   2: 524288 op, 994659447.00 ns, 1.8972 us/op
+WorkloadResult   3: 524288 op, 1042695344.00 ns, 1.9888 us/op
+// GC:  0 0 0 14904064 524288
+
+// AfterAll
+// Benchmark Process 850214 has exited with code 0.
+
+Mean = 1.911 μs, StdErr = 0.042 μs (2.18%), N = 3, StdDev = 0.072 μs
+Min = 1.846 μs, Q1 = 1.872 μs, Median = 1.897 μs, Q3 = 1.943 μs, Max = 1.989 μs
+IQR = 0.071 μs, LowerFence = 1.765 μs, UpperFence = 2.050 μs
+ConfidenceInterval = [0.594 μs; 3.228 μs] (CI 99.9%), Margin = 1.317 μs (68.94% of Mean)
+Skewness = 0.18, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 3 (75.0%) benchmark(s) to run. Estimated finish 2026-11-28 17:38 (0h 0m from now) **
+// **************************
+// Benchmark: DayBenchmarks.Part2_Concurrent: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+// *** Execute ***
+// Launch: 1 / 1
+Did not find /home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1/b/2022.Benchmarks-gen.dll, but the folder contained:
+2022.Benchmarks-gen.dll.config
+Executable /home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1/b/2022.Benchmarks-gen.dll not found
+ExitCode != 0 and no results reported
+No Workload Results were obtained from the run.
+
+// ** Remained 2 (50.0%) benchmark(s) to run. Estimated finish 2026-11-28 17:37 (0h 0m from now) **
+// **************************
+// Benchmark: DayBenchmarks.Part1: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+// *** Execute ***
+// Launch: 1 / 1
+Did not find /home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1/b/2022.Benchmarks-gen.dll, but the folder contained:
+2022.Benchmarks-gen.dll.config
+Executable /home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1/b/2022.Benchmarks-gen.dll not found
+ExitCode != 0 and no results reported
+No Workload Results were obtained from the run.
+
+// ** Remained 1 (25.0%) benchmark(s) to run. Estimated finish 2026-11-28 17:37 (0h 0m from now) **
+// **************************
+// Benchmark: DayBenchmarks.Part2: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+// *** Execute ***
+// Launch: 1 / 1
+Did not find /home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1/b/2022.Benchmarks-gen.dll, but the folder contained:
+2022.Benchmarks-gen.dll.config
+Executable /home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1/b/2022.Benchmarks-gen.dll not found
+ExitCode != 0 and no results reported
+No Workload Results were obtained from the run.
+
+// ** Remained 0 (0.0%) benchmark(s) to run. Estimated finish 2026-11-28 17:37 (0h 0m from now) **
+// ***** BenchmarkRunner: Finish  *****
+
+// * Export *
+  BenchmarkDotNet.Artifacts/results/DayBenchmarks-report.csv
+  BenchmarkDotNet.Artifacts/results/DayBenchmarks-report-github.md
+  BenchmarkDotNet.Artifacts/results/DayBenchmarks-report.html
+
+// * Detailed results *
+DayBenchmarks.Part1_Concurrent: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4; GC = Concurrent Server
+Mean = 1.911 μs, StdErr = 0.042 μs (2.18%), N = 3, StdDev = 0.072 μs
+Min = 1.846 μs, Q1 = 1.872 μs, Median = 1.897 μs, Q3 = 1.943 μs, Max = 1.989 μs
+IQR = 0.071 μs, LowerFence = 1.765 μs, UpperFence = 2.050 μs
+ConfidenceInterval = [0.594 μs; 3.228 μs] (CI 99.9%), Margin = 1.317 μs (68.94% of Mean)
+Skewness = 0.18, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[1.806 μs ; 1.937 μs) | @@
+[1.937 μs ; 2.054 μs) | @
+---------------------------------------------------
+
+DayBenchmarks.Part2_Concurrent: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+Runtime = ; GC = 
+There are not any results runs
+
+DayBenchmarks.Part1: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+Runtime = ; GC = 
+There are not any results runs
+
+DayBenchmarks.Part2: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+Runtime = ; GC = 
+There are not any results runs
+
+// * Summary *
+
+BenchmarkDotNet v0.16.0-preview.2, Linux Ubuntu 24.04.5 LTS (Noble Numbat)
+AMD Ryzen 7 PRO 8840U w/ Radeon 780M Graphics 1.10GHz, 1 CPU, 16 logical and 8 physical cores
+Memory: 61.46 GB Total, 31.86 GB Available
+.NET SDK 11.0.100
+  [Host]                    : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4
+  IIS-like (JIT, Server GC) : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4
+
+Job=IIS-like (JIT, Server GC)  Concurrent=True  Server=True  
+IterationCount=3  LaunchCount=1  WarmupCount=3  
+
+| Method           | Day             | Mean     | P95      | Allocated |
+|----------------- |---------------- |---------:|---------:|----------:|
+| Part1_Concurrent | _2022.Days.Day1 | 1.911 μs | 1.980 μs |      28 B |
+| Part2_Concurrent | _2022.Days.Day1 |       NA |       NA |        NA |
+|                  |                 |          |          |           |
+| Part1            | _2022.Days.Day1 |       NA |       NA |        NA |
+| Part2            | _2022.Days.Day1 |       NA |       NA |        NA |
+
+Benchmarks with issues:
+  DayBenchmarks.Part2_Concurrent: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+  DayBenchmarks.Part1: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+  DayBenchmarks.Part2: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+
+// * Hints *
+HideColumnsAnalyser
+  Summary -> Hidden columns: Error, StdDev
+
+// * Legends *
+  Day       : Value of the 'Day' parameter
+  Mean      : Arithmetic mean of all measurements
+  P95       : Percentile 95
+  Allocated : Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)
+  1 μs      : 1 Microsecond (0.000001 sec)
+
+// * Diagnostic Output - MemoryDiagnoser *
+
+
+// ***** BenchmarkRunner: End *****
+Run time: 00:00:10 (10.18 sec), executed benchmarks: 1
+
+Global total time: 00:00:17 (17.25 sec), executed benchmarks: 1
+// * Artifacts cleanup *
+Artifacts cleanup is finished

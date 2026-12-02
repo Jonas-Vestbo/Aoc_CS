@@ -1,0 +1,352 @@
+// Validating benchmarks:
+// ***** BenchmarkRunner: Start   *****
+// ***** Found 4 benchmark(s) in total *****
+// ***** Building 1 exe(s) in Parallel: Start   *****
+// start dotnet restore gen.csproj /p:ArtifactsPath=/home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1/a /p:BenchmarkDotNetGatherReferences=true --nodeReuse:false /p:UseSharedCompilation=false /p:Deterministic=true /p:Optimize=true in /home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1
+// command took 1.04 sec and exited with 0
+// start dotnet build gen.csproj -f net11.0 -c Release /p:ArtifactsPath=/home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1/a /p:BenchmarkDotNetGatherReferences=true --no-restore --nodeReuse:false /p:UseSharedCompilation=false /p:Deterministic=true /p:Optimize=true in /home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1
+// command took 3.23 sec and exited with 0
+// start dotnet build gen.csproj -f net11.0 -c Release /p:ArtifactsPath=/home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1/a --nodeReuse:false /p:UseSharedCompilation=false /p:Deterministic=true /p:Optimize=true in /home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1
+// command took 2.74 sec and exited with 0
+// ***** Done, took 00:00:07 (7.07 sec)   *****
+// Found 4 benchmarks:
+//   DayBenchmarks.Part1_Concurrent: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+//   DayBenchmarks.Part2_Concurrent: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+//   DayBenchmarks.Part1: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+//   DayBenchmarks.Part2: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+
+// **************************
+// Benchmark: DayBenchmarks.Part1_Concurrent: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet 2022.Benchmarks-gen.dll --ipcPort 37359 --benchmarkName "DayBenchmarks.Part1_Concurrent(Day: _2022.Days.Day1)" --job "IIS-like (JIT, Server GC)" --diagnoserRunMode 3 --benchmarkId 0 in /home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1/b
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4
+// GC=Concurrent Server
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3)
+
+WorkloadJitting  1: 1024 op, 13380056.00 ns, 13.0665 us/op
+WorkloadJitting  2: 30720 op, 279803962.00 ns, 9.1082 us/op
+WorkloadJitting  3: 30720 op, 54267271.00 ns, 1.7665 us/op
+WorkloadJitting  4: 1024 op, 2257187.00 ns, 2.2043 us/op
+
+WorkloadPilot    1: 1024 op, 2391730.00 ns, 2.3357 us/op
+
+WorkloadPilot    1: 16384 op, 24923718.00 ns, 1.5212 us/op
+WorkloadPilot    2: 32768 op, 50993361.00 ns, 1.5562 us/op
+WorkloadPilot    3: 65536 op, 116736737.00 ns, 1.7813 us/op
+WorkloadPilot    4: 131072 op, 238428106.00 ns, 1.8191 us/op
+WorkloadPilot    5: 262144 op, 497975853.00 ns, 1.8996 us/op
+WorkloadPilot    6: 524288 op, 991150132.00 ns, 1.8905 us/op
+
+WorkloadWarmup   1: 524288 op, 970524902.00 ns, 1.8511 us/op
+WorkloadWarmup   2: 524288 op, 954550053.00 ns, 1.8207 us/op
+WorkloadWarmup   3: 524288 op, 923813457.00 ns, 1.7620 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 524288 op, 930392236.00 ns, 1.7746 us/op
+WorkloadActual   2: 524288 op, 915332228.00 ns, 1.7459 us/op
+WorkloadActual   3: 524288 op, 945645347.00 ns, 1.8037 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 524288 op, 874222785.00 ns, 1.6674 us/op
+WorkloadResult   1: 524288 op, 930392236.00 ns, 1.7746 us/op
+WorkloadResult   2: 524288 op, 915332228.00 ns, 1.7459 us/op
+WorkloadResult   3: 524288 op, 945645347.00 ns, 1.8037 us/op
+// GC:  0 0 0 15101632 524288
+
+// AfterAll
+// Benchmark Process 852531 has exited with code 0.
+
+Mean = 1.775 μs, StdErr = 0.017 μs (0.94%), N = 3, StdDev = 0.029 μs
+Min = 1.746 μs, Q1 = 1.760 μs, Median = 1.775 μs, Q3 = 1.789 μs, Max = 1.804 μs
+IQR = 0.029 μs, LowerFence = 1.717 μs, UpperFence = 1.832 μs
+ConfidenceInterval = [1.247 μs; 2.302 μs] (CI 99.9%), Margin = 0.527 μs (29.72% of Mean)
+Skewness = 0, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 3 (75.0%) benchmark(s) to run. Estimated finish 2026-11-28 17:38 (0h 0m from now) **
+// **************************
+// Benchmark: DayBenchmarks.Part2_Concurrent: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet 2022.Benchmarks-gen.dll --ipcPort 41483 --benchmarkName "DayBenchmarks.Part2_Concurrent(Day: _2022.Days.Day1)" --job "IIS-like (JIT, Server GC)" --diagnoserRunMode 3 --benchmarkId 1 in /home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1/b
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4
+// GC=Concurrent Server
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3)
+
+WorkloadJitting  1: 1024 op, 10636074.00 ns, 10.3868 us/op
+WorkloadJitting  2: 30720 op, 312953106.00 ns, 10.1873 us/op
+WorkloadJitting  3: 30720 op, 48872932.00 ns, 1.5909 us/op
+WorkloadJitting  4: 1024 op, 2269170.00 ns, 2.2160 us/op
+
+WorkloadPilot    1: 1024 op, 2018258.00 ns, 1.9710 us/op
+
+WorkloadPilot    1: 16384 op, 25266683.00 ns, 1.5422 us/op
+WorkloadPilot    2: 32768 op, 51524141.00 ns, 1.5724 us/op
+WorkloadPilot    3: 65536 op, 115305343.00 ns, 1.7594 us/op
+WorkloadPilot    4: 131072 op, 239122593.00 ns, 1.8244 us/op
+WorkloadPilot    5: 262144 op, 464079902.00 ns, 1.7703 us/op
+WorkloadPilot    6: 524288 op, 932322418.00 ns, 1.7783 us/op
+
+WorkloadWarmup   1: 524288 op, 937091571.00 ns, 1.7874 us/op
+WorkloadWarmup   2: 524288 op, 971474669.00 ns, 1.8529 us/op
+WorkloadWarmup   3: 524288 op, 936904900.00 ns, 1.7870 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 524288 op, 940319586.00 ns, 1.7935 us/op
+WorkloadActual   2: 524288 op, 945048263.00 ns, 1.8025 us/op
+WorkloadActual   3: 524288 op, 939312060.00 ns, 1.7916 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 524288 op, 897186614.00 ns, 1.7112 us/op
+WorkloadResult   1: 524288 op, 940319586.00 ns, 1.7935 us/op
+WorkloadResult   2: 524288 op, 945048263.00 ns, 1.8025 us/op
+WorkloadResult   3: 524288 op, 939312060.00 ns, 1.7916 us/op
+// GC:  0 0 0 15091376 524288
+
+// AfterAll
+// Benchmark Process 853087 has exited with code 0.
+
+Mean = 1.796 μs, StdErr = 0.003 μs (0.19%), N = 3, StdDev = 0.006 μs
+Min = 1.792 μs, Q1 = 1.793 μs, Median = 1.794 μs, Q3 = 1.798 μs, Max = 1.803 μs
+IQR = 0.005 μs, LowerFence = 1.784 μs, UpperFence = 1.806 μs
+ConfidenceInterval = [1.689 μs; 1.902 μs] (CI 99.9%), Margin = 0.107 μs (5.93% of Mean)
+Skewness = 0.34, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 2 (50.0%) benchmark(s) to run. Estimated finish 2026-11-28 17:38 (0h 0m from now) **
+// **************************
+// Benchmark: DayBenchmarks.Part1: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet 2022.Benchmarks-gen.dll --ipcPort 39667 --benchmarkName "DayBenchmarks.Part1(Day: _2022.Days.Day1)" --job "IIS-like (JIT, Server GC)" --diagnoserRunMode 3 --benchmarkId 2 in /home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1/b
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4
+// GC=Concurrent Server
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3)
+
+WorkloadJitting  1: 1 op, 854337.00 ns, 854.3370 us/op
+WorkloadJitting  2: 30 op, 3500236.00 ns, 116.6745 us/op
+WorkloadJitting  3: 30 op, 4565541.00 ns, 152.1847 us/op
+WorkloadJitting  4: 1 op, 46117.00 ns, 46.1170 us/op
+
+WorkloadPilot    1: 1 op, 26580.00 ns, 26.5800 us/op
+
+WorkloadPilot    1: 16 op, 491355.00 ns, 30.7097 us/op
+WorkloadPilot    2: 32 op, 461970.00 ns, 14.4366 us/op
+WorkloadPilot    3: 64 op, 941392.00 ns, 14.7093 us/op
+WorkloadPilot    4: 128 op, 1852285.00 ns, 14.4710 us/op
+WorkloadPilot    5: 256 op, 5229210.00 ns, 20.4266 us/op
+WorkloadPilot    6: 512 op, 7915685.00 ns, 15.4603 us/op
+WorkloadPilot    7: 1024 op, 14999002.00 ns, 14.6475 us/op
+WorkloadPilot    8: 2048 op, 32187836.00 ns, 15.7167 us/op
+WorkloadPilot    9: 4096 op, 58528700.00 ns, 14.2892 us/op
+WorkloadPilot   10: 8192 op, 117297492.00 ns, 14.3185 us/op
+WorkloadPilot   11: 16384 op, 234948519.00 ns, 14.3401 us/op
+WorkloadPilot   12: 32768 op, 463867142.00 ns, 14.1561 us/op
+WorkloadPilot   13: 65536 op, 934174923.00 ns, 14.2544 us/op
+
+WorkloadWarmup   1: 65536 op, 945182675.00 ns, 14.4223 us/op
+WorkloadWarmup   2: 65536 op, 932346332.00 ns, 14.2265 us/op
+WorkloadWarmup   3: 65536 op, 949458411.00 ns, 14.4876 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 65536 op, 947055779.00 ns, 14.4509 us/op
+WorkloadActual   2: 65536 op, 943333125.00 ns, 14.3941 us/op
+WorkloadActual   3: 65536 op, 944334529.00 ns, 14.4094 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 65536 op, 934603258.00 ns, 14.2609 us/op
+WorkloadResult   1: 65536 op, 947055779.00 ns, 14.4509 us/op
+WorkloadResult   2: 65536 op, 943333125.00 ns, 14.3941 us/op
+WorkloadResult   3: 65536 op, 944334529.00 ns, 14.4094 us/op
+// GC:  0 0 0 1572864 65536
+
+// AfterAll
+// Benchmark Process 853426 has exited with code 0.
+
+Mean = 14.418 μs, StdErr = 0.017 μs (0.12%), N = 3, StdDev = 0.029 μs
+Min = 14.394 μs, Q1 = 14.402 μs, Median = 14.409 μs, Q3 = 14.430 μs, Max = 14.451 μs
+IQR = 0.028 μs, LowerFence = 14.359 μs, UpperFence = 14.473 μs
+ConfidenceInterval = [13.882 μs; 14.954 μs] (CI 99.9%), Margin = 0.536 μs (3.72% of Mean)
+Skewness = 0.27, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 1 (25.0%) benchmark(s) to run. Estimated finish 2026-11-28 17:38 (0h 0m from now) **
+// **************************
+// Benchmark: DayBenchmarks.Part2: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet 2022.Benchmarks-gen.dll --ipcPort 32773 --benchmarkName "DayBenchmarks.Part2(Day: _2022.Days.Day1)" --job "IIS-like (JIT, Server GC)" --diagnoserRunMode 3 --benchmarkId 3 in /home/jonas/Prosjekt/Aoc/2022.Benchmarks/.bdn/1/b
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4
+// GC=Concurrent Server
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3)
+
+WorkloadJitting  1: 1 op, 822237.00 ns, 822.2370 us/op
+WorkloadJitting  2: 30 op, 1936725.00 ns, 64.5575 us/op
+WorkloadJitting  3: 30 op, 4429144.00 ns, 147.6381 us/op
+WorkloadJitting  4: 1 op, 37170.00 ns, 37.1700 us/op
+
+WorkloadPilot    1: 1 op, 33523.00 ns, 33.5230 us/op
+
+WorkloadPilot    1: 16 op, 352703.00 ns, 22.0439 us/op
+WorkloadPilot    2: 32 op, 705568.00 ns, 22.0490 us/op
+WorkloadPilot    3: 64 op, 1026431.00 ns, 16.0380 us/op
+WorkloadPilot    4: 128 op, 1764450.00 ns, 13.7848 us/op
+WorkloadPilot    5: 256 op, 4453880.00 ns, 17.3980 us/op
+WorkloadPilot    6: 512 op, 7720217.00 ns, 15.0785 us/op
+WorkloadPilot    7: 1024 op, 14631632.00 ns, 14.2887 us/op
+WorkloadPilot    8: 2048 op, 28643266.00 ns, 13.9860 us/op
+WorkloadPilot    9: 4096 op, 61505672.00 ns, 15.0160 us/op
+WorkloadPilot   10: 8192 op, 114286796.00 ns, 13.9510 us/op
+WorkloadPilot   11: 16384 op, 229309368.00 ns, 13.9959 us/op
+WorkloadPilot   12: 32768 op, 470933999.00 ns, 14.3718 us/op
+WorkloadPilot   13: 65536 op, 944940309.00 ns, 14.4186 us/op
+
+WorkloadWarmup   1: 65536 op, 923399196.00 ns, 14.0900 us/op
+WorkloadWarmup   2: 65536 op, 944838076.00 ns, 14.4171 us/op
+WorkloadWarmup   3: 65536 op, 939714515.00 ns, 14.3389 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 65536 op, 941248161.00 ns, 14.3623 us/op
+WorkloadActual   2: 65536 op, 942671509.00 ns, 14.3840 us/op
+WorkloadActual   3: 65536 op, 920321765.00 ns, 14.0430 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 65536 op, 913580650.00 ns, 13.9401 us/op
+WorkloadResult   1: 65536 op, 941248161.00 ns, 14.3623 us/op
+WorkloadResult   2: 65536 op, 942671509.00 ns, 14.3840 us/op
+WorkloadResult   3: 65536 op, 920321765.00 ns, 14.0430 us/op
+// GC:  0 0 0 1572864 65536
+
+// AfterAll
+// Benchmark Process 853736 has exited with code 0.
+
+Mean = 14.263 μs, StdErr = 0.110 μs (0.77%), N = 3, StdDev = 0.191 μs
+Min = 14.043 μs, Q1 = 14.203 μs, Median = 14.362 μs, Q3 = 14.373 μs, Max = 14.384 μs
+IQR = 0.171 μs, LowerFence = 13.947 μs, UpperFence = 14.629 μs
+ConfidenceInterval = [10.780 μs; 17.746 μs] (CI 99.9%), Margin = 3.483 μs (24.42% of Mean)
+Skewness = -0.38, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 0 (0.0%) benchmark(s) to run. Estimated finish 2026-11-28 17:38 (0h 0m from now) **
+// ***** BenchmarkRunner: Finish  *****
+
+// * Export *
+  BenchmarkDotNet.Artifacts/results/DayBenchmarks-report.csv
+  BenchmarkDotNet.Artifacts/results/DayBenchmarks-report-github.md
+  BenchmarkDotNet.Artifacts/results/DayBenchmarks-report.html
+
+// * Detailed results *
+DayBenchmarks.Part1_Concurrent: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4; GC = Concurrent Server
+Mean = 1.775 μs, StdErr = 0.017 μs (0.94%), N = 3, StdDev = 0.029 μs
+Min = 1.746 μs, Q1 = 1.760 μs, Median = 1.775 μs, Q3 = 1.789 μs, Max = 1.804 μs
+IQR = 0.029 μs, LowerFence = 1.717 μs, UpperFence = 1.832 μs
+ConfidenceInterval = [1.247 μs; 2.302 μs] (CI 99.9%), Margin = 0.527 μs (29.72% of Mean)
+Skewness = 0, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[1.734 μs ; 1.787 μs) | @@
+[1.787 μs ; 1.830 μs) | @
+---------------------------------------------------
+
+DayBenchmarks.Part2_Concurrent: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4; GC = Concurrent Server
+Mean = 1.796 μs, StdErr = 0.003 μs (0.19%), N = 3, StdDev = 0.006 μs
+Min = 1.792 μs, Q1 = 1.793 μs, Median = 1.794 μs, Q3 = 1.798 μs, Max = 1.803 μs
+IQR = 0.005 μs, LowerFence = 1.784 μs, UpperFence = 1.806 μs
+ConfidenceInterval = [1.689 μs; 1.902 μs] (CI 99.9%), Margin = 0.107 μs (5.93% of Mean)
+Skewness = 0.34, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[1.786 μs ; 1.808 μs) | @@@
+---------------------------------------------------
+
+DayBenchmarks.Part1: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4; GC = Concurrent Server
+Mean = 14.418 μs, StdErr = 0.017 μs (0.12%), N = 3, StdDev = 0.029 μs
+Min = 14.394 μs, Q1 = 14.402 μs, Median = 14.409 μs, Q3 = 14.430 μs, Max = 14.451 μs
+IQR = 0.028 μs, LowerFence = 14.359 μs, UpperFence = 14.473 μs
+ConfidenceInterval = [13.882 μs; 14.954 μs] (CI 99.9%), Margin = 0.536 μs (3.72% of Mean)
+Skewness = 0.27, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[14.367 μs ; 14.478 μs) | @@@
+---------------------------------------------------
+
+DayBenchmarks.Part2: IIS-like (JIT, Server GC)(Concurrent=True, Server=True, IterationCount=3, LaunchCount=1, WarmupCount=3) [Day=_2022.Days.Day1]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4; GC = Concurrent Server
+Mean = 14.263 μs, StdErr = 0.110 μs (0.77%), N = 3, StdDev = 0.191 μs
+Min = 14.043 μs, Q1 = 14.203 μs, Median = 14.362 μs, Q3 = 14.373 μs, Max = 14.384 μs
+IQR = 0.171 μs, LowerFence = 13.947 μs, UpperFence = 14.629 μs
+ConfidenceInterval = [10.780 μs; 17.746 μs] (CI 99.9%), Margin = 3.483 μs (24.42% of Mean)
+Skewness = -0.38, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[14.040 μs ; 14.387 μs) | @@@
+---------------------------------------------------
+
+// * Summary *
+
+BenchmarkDotNet v0.16.0-preview.2, Linux Ubuntu 24.04.5 LTS (Noble Numbat)
+AMD Ryzen 7 PRO 8840U w/ Radeon 780M Graphics 1.50GHz, 1 CPU, 16 logical and 8 physical cores
+Memory: 61.46 GB Total, 32.14 GB Available
+.NET SDK 11.0.100
+  [Host]                    : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4
+  IIS-like (JIT, Server GC) : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4
+
+Job=IIS-like (JIT, Server GC)  Concurrent=True  Server=True  
+IterationCount=3  LaunchCount=1  WarmupCount=3  
+
+| Method           | Day             | Mean      | P95       | Allocated |
+|----------------- |---------------- |----------:|----------:|----------:|
+| Part1_Concurrent | _2022.Days.Day1 |  1.775 μs |  1.801 μs |      29 B |
+| Part2_Concurrent | _2022.Days.Day1 |  1.796 μs |  1.802 μs |      29 B |
+|                  |                 |           |           |           |
+| Part1            | _2022.Days.Day1 | 14.418 μs | 14.447 μs |      24 B |
+| Part2            | _2022.Days.Day1 | 14.263 μs | 14.382 μs |      24 B |
+
+// * Hints *
+HideColumnsAnalyser
+  Summary -> Hidden columns: Error, StdDev
+
+// * Legends *
+  Day       : Value of the 'Day' parameter
+  Mean      : Arithmetic mean of all measurements
+  P95       : Percentile 95
+  Allocated : Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)
+  1 μs      : 1 Microsecond (0.000001 sec)
+
+// * Diagnostic Output - MemoryDiagnoser *
+
+
+// ***** BenchmarkRunner: End *****
+Run time: 00:00:37 (37.1 sec), executed benchmarks: 4
+
+Global total time: 00:00:44 (44.25 sec), executed benchmarks: 4
+// * Artifacts cleanup *
+Artifacts cleanup is finished
